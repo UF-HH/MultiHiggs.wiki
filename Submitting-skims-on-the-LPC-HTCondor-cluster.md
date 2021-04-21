@@ -27,6 +27,11 @@ skim_jobs/
           |----- sample.../
 ``` 
 
+In every ``sample`` folder the following files are contained:
+- the ``skim_6b.sh`` script executed by condor (it received the job idx number from the ``$(Process)`` condor variable as input argument to select the filelist)
+- the ``skim_6b.jdl`` file for submission to condor
+- the .log, .stdout, and .stderr files that are created by condor
+
 ### EOS directory structure
 ```
 base_path/
@@ -55,6 +60,36 @@ this command submits jobs under the tag ``UL2018_test``, and the two samples cre
 
 # Checking skim status
 
+You can check advancement, success and failures of the condor jobs with ``getTaskStatus.py``. You can instruct it to check a folder as:
+- ``--folder`` : directly inspect the folder passed
+- ``--tag``    : inspect all folders in ``skim_jobs/<tag>``
+
+the two options are mutually exclusive.
+
+The script inspects the condor working folder and determines
+- total number of jobs created (from the num. of filelist)
+- total number of submitted to condor (from the num. of .log files)
+- total number of jobs finished (from the num. of .stdout files, that are transmitted once the job is over. NOTE: early killing might affect this)
+- total number of jobs successful (determined by inspecting the content of .stdout and checking execution codes and skim messages)
+
+The script prints a summary of the status for every folder.
+
+### Example command
+
+``` python scripts/getTaskStatus.py --tag UL2018_test```
+
 # Resubmitting
 
+Failed jobs, as determined above, can be resubmitted within the ``getTaskStatus.py`` script using ``--resub``.
+**NOTE:** only jobs submitted to condor but failed are resubmitted (failure to submit to condor is very rare and can be handled manually)
+
+The .log, .stdout and .stderr files are moved in a backup folder and a new .jdl file is created to submit only failed jobs.
+In order to just check what are the resubmission commands without actually execute any, use ``--test-resub``.
+
+### Example command
+
+``` python scripts/getTaskStatus.py --tag UL2018_test --resub```
+
 # Generating skim filelist
+
+A filelist of successful jobs can be generated automatically with ``getTaskStatus.py``. 
