@@ -31,6 +31,7 @@ In every ``sample`` folder the following files are contained:
 - the ``skim_6b.sh`` script executed by condor (it received the job idx number from the ``$(Process)`` condor variable as input argument to select the filelist)
 - the ``skim_6b.jdl`` file for submission to condor
 - the .log, .stdout, and .stderr files that are created by condor
+- a ``sub_info.txt`` file with metadata on the jobs submitted (njobs, output name etc)
 
 ### EOS directory structure
 ```
@@ -90,6 +91,13 @@ In order to just check what are the resubmission commands without actually execu
 
 ``` python scripts/getTaskStatus.py --tag UL2018_test --resub```
 
-# Generating skim filelist
+# Generating skim output filelist
 
-A filelist of successful jobs can be generated automatically with ``getTaskStatus.py``. 
+A filelist of successful jobs can be generated automatically with ``getTaskStatus.py`` using the flag ``--makeflist``.
+This is useful to be sure to run the subsequent step of the analysis on jobs that ended up successfully.  
+The filelist name is generated automatically from the folder name analysed. If you run on a single folder (with ``--folder``) you can set a custom name with ``--flistname``.  
+The folder in which this filelist is stored is set with ``--flistdest``.
+
+### Example command
+
+``` python scripts/getTaskStatus.py --tag UL2018_test --makeflist```
