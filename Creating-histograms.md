@@ -1,6 +1,17 @@
 The output of the skims are flat ROOT TTrees.
 The content of their branch can be plotted to histograms under user-defined selections with the tools described below.
 
+# IMPORTANT NOTE
+
+RDataFrame are available in recent ROOT releases and are not there in the default release from CMSSW.
+Source a recent release from LCG with:
+
+```
+. /cvmfs/sft.cern.ch/lcg/views/LCG_100/x86_64-centos7-gcc8-opt/setup.sh
+```
+
+This code should not interfere with the CMSSW environment, but better to run it in a fresh shell.
+
 # Making histograms
 
 The skim output is accessed and processed using ROOT's ``RDataFrame``, and the code is found in the ``plotter/`` folder.
