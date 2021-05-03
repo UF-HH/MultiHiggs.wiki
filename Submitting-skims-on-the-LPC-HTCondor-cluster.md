@@ -87,6 +87,10 @@ Failed jobs, as determined above, can be resubmitted within the ``getTaskStatus.
 The .log, .stdout and .stderr files are moved in a backup folder and a new .jdl file is created to submit only failed jobs.
 In order to just check what are the resubmission commands without actually execute any, use ``--test-resub``.
 
+To manually force the resubmission of specific jobs use ``--force-resub-idx 12 13 18 40`` to resubmit the jobs n. 12, 13, 18, 40.  This overrides the automatic list determined from failed jobs.
+Typical use case: jobs were removed by the system -> no log -> they still appear as "running".   
+You can ignore potential error messages on files not found when they are moved to the backup folder.
+
 ### Example command
 
 ``` python scripts/getTaskStatus.py --tag UL2018_test --resub```
