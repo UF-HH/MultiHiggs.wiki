@@ -10,7 +10,7 @@ Source a recent release from LCG with:
 . /cvmfs/sft.cern.ch/lcg/views/LCG_100/x86_64-centos7-gcc8-opt/setup.sh
 ```
 
-This code should not interfere with the CMSSW environment, but better to run it in a fresh shell.
+This code should not interfere with the CMSSW environment for this set of scripts, but better to run it in a fresh shell.
 
 # Making histograms
 
