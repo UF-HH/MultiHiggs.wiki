@@ -36,6 +36,15 @@ Base code pieces are in ``plotter/modules/``:
       * NOTE: ``book_histo()`` only appends to the list of histograms to do, ``make_histos()`` does the sorting and RDataFrame booking, and ``fill_histos()`` triggers the actual event loop
 
 * ``NormSample.py`` reads the NorwWeightTree and return the normalisation needed for computing acceptance (sum of all weights in the tree). Sums are computed for all the weights used in ``EventSample`` and loaded with ``load_weights()`` and their calculation triggered by ``build_norms()``. Results of the calculations are stored in ``NormSample.norms`` (dict. ``HISTOW_<idx>`` -> double)
+   * NOTE: computing these sums can be time-consuming but needs to be done only once. The class implements a cache mechanism that saves the computed norms in the ``plotter/norm_cache`` folder in pickle files:
+      * the cache name is determined by a MD5 hash of the full path name to the filelist, so that it is uniquely associated to a specific filelist
+      * this mechanism does not work if the NormSample is built from a python list of files (as it cannot determine the timestamp)
+      * the cache is updated with new norms every time NormSample for this filelist is run
+      * the value is read from the cache if it satisfies the following criteria:
+         1. the cache exists
+         2. the cache timestamp is more recent than the filelist timestamp (i.e. no updates on the filelist occurred)
+         3. the cache contains the required norm. If not, only the missing norms are computed
+         4. the NormSample weight has ``use_cache = True``
 
 * ``Sample.py`` encapsulates the two above to provide high-level access. Usage:
    * build by passing ``name`` (sample name used for histograms), ``sampletype='data'|'mc'``, `filelist`` (txt) or ``files`` (python list), ``sampledesc`` for MC-only
