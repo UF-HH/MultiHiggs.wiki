@@ -52,3 +52,19 @@ Base code pieces are in ``plotter/modules/``:
       - ``lumi`` and ``xs``
       - ``[lumi_units = pbinv]`` and ``[xs_units = pb]``
       - ``[scale = 1]`` arbitrary scale to be applied
+
+# Config files
+
+The classes above are steered with the script ``histogrammer.py --cfg [cfgname] --output [outputfile]``.
+
+The config file is a regular python file that is imported as a module into the main script.
+A python file, instead of more standard cfg files, is used to allow for manipulations of the selections and histograms choices.
+
+The following variables must be defined in the config:
+
+* ``samples`` : a list containing the samples to process (each entry must be an instance of the ``Sample`` class)
+* ``declarations`` : list of C++ functions to be declared to the gInterpreter . Each entry must be a string. Empty list for nothing declared
+* ``new_columns`` : a dictionary for new columns to be defined in each sample (key : column name [string], value : definition of the column [string])
+* ``selections_defs`` : a dictionary that defines the selections (key : selection name [string], value : cut implemented [string])
+* ``norm_weights`` : a list that defines which weights should be treated as normalisation ones. Each entry must be a string.
+* ``histos`` : a list of histogram definitions. Each entry must be a dictionary with the fields needed to define histograms
