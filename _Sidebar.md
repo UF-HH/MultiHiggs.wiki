@@ -1,3 +1,5 @@
+[Walkthrough: running the analysis](Walkthrough:-running-the-analysis)
+
 [Repository structure](Repository-structure)
 
 [sixB analysis description](sixB-analysis-description)
