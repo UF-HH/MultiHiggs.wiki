@@ -1,4 +1,4 @@
-[Walkthrough: running the analysis](Walkthrough:-running-the-analysis)
+[Walkthrough: running the analysis](https://github.com/UF-HH/sixB/wiki/Walkthrough:-running-the-analysis)
 
 [Repository structure](Repository-structure)
 
